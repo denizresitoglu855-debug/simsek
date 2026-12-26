@@ -1,0 +1,50 @@
+// Şimşek dil turu: her özellikten bir parça
+yapı Nokta { x: float, y: float }
+işlev Nokta.uzunluk(ben) -> float = karekök(ben.x * ben.x + ben.y * ben.y)
+
+seçenek Şekil { Daire(float), Dikdörtgen(float, float), Boş }
+işlev alan(s: Şekil) -> float = eşle s {
+  Daire(r) => 3.141592653589793 * r * r
+  Dikdörtgen(a, b) => a * b
+  Boş => 0.0
+}
+
+yapı Kutu<T> { değer: T }
+işlev büyüğü<T>(a: T, b: T) -> T = eğer a > b { a } yoksa { b }
+
+işlev fib(n: int) -> int { eğer n < 2 { döndür n }; döndür fib(n - 1) + fib(n - 2) }
+
+işlev bölü(a: int, b: int) -> Sonuç<int, str> { eğer b == 0 { döndür Hata("sıfıra bölme") }; Tamam(a / b) }
+işlev hesap(a: int, b: int) -> Sonuç<int, str> { sabit x = bölü(a, b)?; Tamam(x + 1) }
+
+işlev ana() {
+  yaz("Merhaba Şimşek!", 1 + 2 * 3, 10.0 / 4.0, doğru)
+  sabit p = Nokta(3.0, 4.0)
+  yaz(p, p.uzunluk())
+  yaz([Daire(1.0), Dikdörtgen(2.0, 3.5), Boş].eşlem(|s| alan(s)))
+  yaz(Kutu(5), Kutu("metin"), büyüğü(3, 9), büyüğü("elma", "armut"))
+  yaz(fib(10), fib(90))
+  yaz(hesap(10, 2), hesap(1, 0))
+
+  sabit sayılar = [5, 3, 8, 1, 9, 2]
+  sayılar.sırala()
+  yaz(sayılar, sayılar.süz(|x| x % 2 == 1), sayılar.katla(0, |a, x| a + x), sayılar.topla())
+  sabit çarpan = 10
+  yaz(sayılar.eşlem(|x| x * çarpan) |> ters)
+
+  sabit m: Sözlük<str, int> = Sözlük.yeni()
+  her k içinde "bir iki üç iki bir iki".böl(" ") { m[k] = m.alVeya(k, 0) + 1 }
+  yaz(m, m["iki"], m.var_mı("on"))
+  her k, v içinde m { yaz("  {k} -> {v}") }
+
+  değişken t = 0
+  her i içinde 0..1000 { eğer i % 3 == 0 || i % 5 == 0 { t += i } }
+  yaz("Euler 1:", t)
+  her i içinde 10..0 adım -3 { yaz("geri", i) }
+
+  bölge { sabit geçici = [0; 1000]; geçici[5] = 7; t = geçici.topla() }
+  yaz("bölge:", t)
+  yaz(eşle t { 0 => "sıfır", 1..=9 => "tek hane", _ => "büyük" })
+  yaz(2 ** 10, 7 / 2, -7 % 3, 1 << 20, 0xff & 0x0f, "abc" < "abd", "çok" == "çok")
+  yaz(tamOku("123"), tamOku("12a"))
+}

@@ -1,0 +1,3 @@
+yapı Vektör { x: float, y: float }
+işlev Vektör.boyu(ben) -> float = karekök(ben.x * ben.x + ben.y * ben.y)
+işlev döndürülmüş(v: Vektör) -> Vektör = Vektör(-v.y, v.x)

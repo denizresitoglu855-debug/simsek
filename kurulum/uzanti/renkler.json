@@ -1,0 +1,32 @@
+{
+  "name": "Şimşek",
+  "scopeName": "source.simsek",
+  "patterns": [{ "include": "#kod" }],
+  "repository": {
+    "kod": {
+      "patterns": [
+        { "name": "comment.line.double-slash.simsek", "match": "//.*$" },
+        { "name": "comment.block.simsek", "begin": "/\\*", "end": "\\*/" },
+        {
+          "name": "string.quoted.double.simsek", "begin": "\"", "end": "\"",
+          "patterns": [
+            { "name": "constant.character.escape.simsek", "match": "\\\\." },
+            { "name": "meta.embedded.simsek", "begin": "\\{", "end": "\\}", "beginCaptures": { "0": { "name": "punctuation.definition.template-expression.begin" } }, "endCaptures": { "0": { "name": "punctuation.definition.template-expression.end" } }, "patterns": [{ "include": "#kod" }] }
+          ]
+        },
+        { "name": "string.quoted.single.simsek", "match": "'(\\\\.|[^'\\\\])'" },
+        { "match": "(?<![\\p{L}\\p{N}_])(işlev|fn)\\s+([\\p{L}_][\\p{L}\\p{N}_.]*)", "captures": { "1": { "name": "storage.type.function.simsek" }, "2": { "name": "entity.name.function.simsek" } } },
+        { "match": "(?<![\\p{L}\\p{N}_])(yapı|struct|seçenek|enum)\\s+([\\p{L}_][\\p{L}\\p{N}_]*)", "captures": { "1": { "name": "storage.type.simsek" }, "2": { "name": "entity.name.type.simsek" } } },
+        { "name": "keyword.control.simsek", "match": "(?<![\\p{L}\\p{N}_])(eğer|yoksa|iken|her|içinde|döndür|kır|devam|eşle|bölge|paralel|hızlı|adım|kullan|if|else|while|for|in|return|break|continue|match|region|parallel|fast|step|use)(?![\\p{L}\\p{N}_])" },
+        { "name": "storage.type.simsek", "match": "(?<![\\p{L}\\p{N}_])(işlev|fn|sabit|değişken|let|var)(?![\\p{L}\\p{N}_])" },
+        { "name": "keyword.operator.logical.simsek", "match": "(?<![\\p{L}\\p{N}_])(ve|veya|değil)(?![\\p{L}\\p{N}_])" },
+        { "name": "constant.language.simsek", "match": "(?<![\\p{L}\\p{N}_])(doğru|yanlış|true|false)(?![\\p{L}\\p{N}_])" },
+        { "name": "support.type.simsek", "match": "(?<![\\p{L}\\p{N}_])(int|float|str|bool|byte|i32|f32|tam|ondalık|metin|mantık|bayt)(?![\\p{L}\\p{N}_])" },
+        { "name": "entity.name.type.simsek", "match": "(?<![\\p{L}\\p{N}_])\\p{Lu}[\\p{L}\\p{N}_]*" },
+        { "name": "constant.numeric.simsek", "match": "(?<![\\p{L}\\p{N}_])(0[xXbB][0-9a-fA-F_]+|\\d[\\d_]*(\\.\\d[\\d_]*)?([eE][+-]?\\d+)?)" },
+        { "name": "entity.name.function.simsek", "match": "(?<![\\p{L}\\p{N}_])[\\p{L}_][\\p{L}\\p{N}_]*(?=\\s*\\()" },
+        { "name": "keyword.operator.simsek", "match": "\\|>|->|=>|\\.\\.=?|[-+*/%&|^~!<>=?]+" }
+      ]
+    }
+  }
+}

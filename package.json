@@ -1,0 +1,14 @@
+{
+  "name": "simsek",
+  "version": "1.0.0",
+  "description": "Şimşek: döngüyü dönmeden bitiren, Türkçe yazılan deneysel programlama dili",
+  "type": "module",
+  "bin": { "simsek": "simsek.mjs" },
+  "exports": "./src/index.mjs",
+  "files": ["simsek.mjs", "src"],
+  "scripts": { "test": "node test/test.mjs 60" },
+  "license": "MIT",
+  "repository": { "type": "git", "url": "git+https://github.com/denizresitoglu855-debug/simsek.git" },
+  "engines": { "node": ">=22" },
+  "keywords": ["programming-language", "compiler", "webassembly", "turkish", "simsek"]
+}

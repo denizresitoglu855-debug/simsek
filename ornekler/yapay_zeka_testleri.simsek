@@ -1,0 +1,25 @@
+// ChatGPT, Grok ve Claude'un Jetpost notunda önerdiği testler, beklenen değerleriyle
+işlev atamaSırası(n: int) -> int { değişken a = 0; değişken b = 1; her _i içinde 0..n { a = b; b = a + b }; b }
+işlev kareler(n: int) -> int { değişken s = 0; değişken i = 0; her _i içinde 0..n { s += i * i; i += 1 }; s }
+işlev kendiKaresi(x0: int, n: int) -> int { değişken x = x0; her _i içinde 0..n { x = x * x }; x }
+işlev negatifTur(n: int) -> int { değişken s = 0; değişken i = 0; her _i içinde 0..n { s += i; i += 1 }; s }
+işlev collatz(x0: int, n: int) -> int { değişken x = x0; her _i içinde 0..n { eğer x % 2 == 0 { x = x / 2 } yoksa { x = 3 * x + 1 } }; x }
+işlev lcg(n: int) -> int { değişken x = 1; hızlı her _i içinde 0..n { x = x * 6364136223846793005 + 1 }; x }
+işlev fibDöngü(n: int) -> int { değişken a = 0; değişken b = 1; hızlı her _i içinde 0..n { sabit t = a + b; a = b; b = t }; a }
+
+işlev dene(ad: str, bulunan: int, beklenen: int) { yaz(eğer bulunan == beklenen { "geçti" } yoksa { "KALDI" }, ad, bulunan) }
+dene("atama sırası", atamaSırası(10), 1024)
+dene("taşan kare toplamı", kareler(5000000), 4773166019248396768)
+dene("x = x*x, 2", kendiKaresi(2, 3), 256)
+dene("x = x*x, 3", kendiKaresi(3, 10), -7087363323575676927)
+dene("negatif tur", negatifTur(-5), 0)
+dene("Collatz 27", collatz(27, 111), 1)
+dene("LCG 10^18 tur", lcg(1000000000000000000), 3033462838394617857)
+
+işlev süre(ad: str, f: fn(int) -> int) { // çağrı başına ortanca süre
+  sabit s: [float] = []; değişken r = 0
+  her _t içinde 0..11 { sabit t = saat(); her k içinde 0..20000 { r += f(1000000000 + k) }; s.ekle((saat() - t) / 20000.0 * 1e9) }
+  iddia(r != 7); s.sırala(); yaz(ad, "1 milyar tur:", s[5], "ns")
+}
+süre("LCG", |n| lcg(n))
+süre("Fibonacci", |n| fibDöngü(n))

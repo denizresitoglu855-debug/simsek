@@ -1,0 +1,72 @@
+{
+ "fib": {
+  "simsek": 0.0012,
+  "simsek_mat_yok": 11.11,
+  "js": 23.28,
+  "cs": 10.68,
+  "py": 452.5
+ },
+ "euler": {
+  "simsek": 0.0003,
+  "simsek_mat_yok": 11.79,
+  "js": 27.69,
+  "cs": 11.88,
+  "py": 733.3
+ },
+ "elek": {
+  "simsek": 17.36,
+  "simsek_mat_yok": 17.08,
+  "js": 22.19,
+  "cs": 15.7,
+  "py": 690.9
+ },
+ "nbody": {
+  "simsek": 18.02,
+  "simsek_mat_yok": 17.57,
+  "js": 20.18,
+  "cs": 15.05,
+  "py": 1673
+ },
+ "matris": {
+  "simsek": 2.707,
+  "simsek_mat_yok": 2.635,
+  "js": 13.89,
+  "cs": 8.141,
+  "py": 834.6
+ },
+ "mandel": {
+  "simsek": 27.58,
+  "simsek_mat_yok": 26.6,
+  "js": 27.02,
+  "cs": 28.22,
+  "py": 1378
+ },
+ "sözlük": {
+  "simsek": 32.91,
+  "simsek_mat_yok": 30.77,
+  "js": 71.01,
+  "cs": 25.71,
+  "py": 229.6
+ },
+ "iççarpım": {
+  "simsek": 14.26,
+  "simsek_mat_yok": 13.57,
+  "js": 24.53,
+  "cs": 24.69,
+  "py": 989.6
+ },
+ "sıralama": {
+  "simsek": 30.84,
+  "simsek_mat_yok": 30.31,
+  "js": 55.1,
+  "cs": 31.7,
+  "py": 254.7
+ },
+ "ağaçlar": {
+  "simsek": 6.26,
+  "simsek_mat_yok": 6.251,
+  "js": 15.47,
+  "cs": 43.73,
+  "py": 326.9
+ }
+}

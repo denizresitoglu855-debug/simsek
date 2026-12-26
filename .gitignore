@@ -1,0 +1,6 @@
+node_modules/
+.claude/
+kurulum/cikti/
+sayfa/
+*.exe
+*.tgz

@@ -1,0 +1,113 @@
+// Aynı algoritmalar olcum.js, olcum.cs ve olcum.py dosyalarında da var.
+işlev ölç(ad: str, tekrar: int, f: fn() -> float) {
+  sabit s: [float] = []
+  değişken r = 0.0
+  her _i içinde 0..tekrar { sabit t = saat(); bölge { r = f() }; s.ekle(saat() - t) }
+  s.sırala()
+  yaz("{ad};{s[tekrar / 2] * 1000.0};{r}")
+}
+
+işlev fib(n: int) -> int { eğer n < 2 { döndür n }; döndür fib(n - 1) + fib(n - 2) }
+
+işlev euler(n: int) -> int { değişken t = 0; her i içinde 0..n { eğer i % 3 == 0 || i % 5 == 0 { t += i } }; t }
+
+işlev elek(n: int) -> int {
+  sabit a = [doğru; n + 1]
+  değişken say = 0
+  her i içinde 2..n + 1 {
+    eğer a[i] { say += 1; değişken j = i * i; iken j <= n { a[j] = yanlış; j += i } }
+  }
+  say
+}
+
+yapı Cisim { x: float, y: float, z: float, vx: float, vy: float, vz: float, m: float }
+işlev cisimler() -> [Cisim] {
+  sabit P = 3.141592653589793; sabit K = 4.0 * P * P; sabit G = 365.24
+  sabit c = [
+    Cisim(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, K),
+    Cisim(4.84143144246472090, -1.16032004402742839, -0.103622044471123109, 0.00166007664274403694 * G, 0.00769901118419740425 * G, -0.0000690460016972063023 * G, 0.000954791938424326609 * K),
+    Cisim(8.34336671824457987, 4.12479856412430479, -0.403523417114321381, -0.00276742510726411831 * G, 0.00499852801234917238 * G, 0.0000230417297573763929 * G, 0.000285885980666130812 * K),
+    Cisim(12.8943695621391310, -15.1111514016986312, -0.223307578892655734, 0.00296460137564761618 * G, 0.00237847173959480950 * G, -0.0000296589568540237556 * G, 0.0000436624404335156298 * K),
+    Cisim(15.3796971148509165, -25.9193146099879641, 0.179258772950371181, 0.00268067772490389322 * G, 0.00162824170038242295 * G, -0.0000951592254519715870 * G, 0.0000515138902046611451 * K)]
+  değişken px = 0.0; değişken py = 0.0; değişken pz = 0.0
+  her b içinde c { px += b.vx * b.m; py += b.vy * b.m; pz += b.vz * b.m }
+  c[0].vx = -px / K; c[0].vy = -py / K; c[0].vz = -pz / K
+  c
+}
+işlev nbody(n: int) -> float {
+  sabit c = cisimler()
+  her _s içinde 0..n {
+    her i içinde 0..5 {
+      sabit a = c[i]
+      her j içinde i + 1..5 {
+        sabit b = c[j]
+        sabit dx = a.x - b.x; sabit dy = a.y - b.y; sabit dz = a.z - b.z
+        sabit d2 = dx * dx + dy * dy + dz * dz
+        sabit g = 0.01 / (d2 * karekök(d2))
+        a.vx -= dx * b.m * g; a.vy -= dy * b.m * g; a.vz -= dz * b.m * g
+        b.vx += dx * a.m * g; b.vy += dy * a.m * g; b.vz += dz * a.m * g
+      }
+    }
+    her b içinde c { b.x += 0.01 * b.vx; b.y += 0.01 * b.vy; b.z += 0.01 * b.vz }
+  }
+  c[0].x + c[1].y + c[2].z
+}
+
+işlev matris(n: int) -> float {
+  sabit a = [0.0; n * n]; sabit b = [0.0; n * n]; sabit c = [0.0; n * n]
+  her i içinde 0..n { her j içinde 0..n { a[i * n + j] = float(i + j); b[i * n + j] = float(i - j) } }
+  her i içinde 0..n { her k içinde 0..n { sabit x = a[i * n + k]; her j içinde 0..n { c[i * n + j] += x * b[k * n + j] } } }
+  c[n + 1] + c[n * n - 1]
+}
+
+işlev mandel(n: int) -> int {
+  değişken t = 0
+  her i içinde 0..n { her j içinde 0..n {
+    sabit cr = float(j) * 3.0 / float(n) - 2.0; sabit ci = float(i) * 2.0 / float(n) - 1.0
+    değişken x = 0.0; değişken y = 0.0; değişken k = 0
+    iken k < 200 && x * x + y * y <= 4.0 { sabit z = x * x - y * y + cr; y = 2.0 * x * y + ci; x = z; k += 1 }
+    t += k
+  } }
+  t
+}
+
+işlev sözlük(n: int) -> int {
+  sabit m: Sözlük<int, int> = Sözlük.yeni()
+  her i içinde 0..n { m[(i * 7919) % 1000003] = i }
+  değişken t = 0
+  her i içinde 0..n { t += m[(i * 7919) % 1000003] }
+  t
+}
+
+işlev iççarpım(a: [float], b: [float], tekrar: int) -> float {
+  değişken t = 0.0
+  her _r içinde 0..tekrar { hızlı her i içinde 0..a.boy { t += a[i] * b[i] } }
+  t
+}
+
+işlev sıralama(n: int) -> int {
+  sabit a = [0; n]; değişken x = 12345
+  her i içinde 0..n { x = (x * 1103515245 + 12345) % 2147483648; a[i] = x }
+  a.sırala()
+  a[0] + a[n / 2] * 2 + a[n - 1]
+}
+
+seçenek Ağaç { Dal(Ağaç, Ağaç), Yaprak }
+işlev kur(d: int) -> Ağaç = eğer d == 0 { Yaprak } yoksa { Dal(kur(d - 1), kur(d - 1)) }
+işlev say(a: Ağaç) -> int = eşle a { Dal(l, r) => 1 + say(l) + say(r), Yaprak => 1 }
+işlev ağaçlar(d: int, n: int) -> int { değişken t = 0; her _i içinde 0..n { bölge { t += say(kur(d)) } }; t }
+
+işlev ana() {
+  ölç("fib", 7, || float(fib(32)))
+  ölç("euler", 7, || float(euler(10000000)))
+  ölç("elek", 7, || float(elek(5000000)))
+  ölç("nbody", 7, || nbody(200000))
+  ölç("matris", 7, || matris(200))
+  ölç("mandel", 7, || float(mandel(400)))
+  ölç("sözlük", 7, || float(sözlük(500000)))
+  sabit a = [0.0; 1000000]; sabit b = [0.0; 1000000]
+  her i içinde 0..a.boy { a[i] = float(i % 10); b[i] = float(i % 7) }
+  ölç("iççarpım", 7, || iççarpım(a, b, 20))
+  ölç("sıralama", 7, || float(sıralama(500000)))
+  ölç("ağaçlar", 7, || float(ağaçlar(16, 10)))
+}

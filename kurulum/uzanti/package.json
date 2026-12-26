@@ -1,0 +1,23 @@
+{
+  "name": "simsek",
+  "publisher": "simsek-dili",
+  "displayName": "Şimşek",
+  "description": "Şimşek dili: .simsek dosyalarını renklendirir, yazarken hataları gösterir, F5 ile çalıştırır.",
+  "version": "1.0.0",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "git+https://github.com/denizresitoglu855-debug/simsek.git" },
+  "engines": { "vscode": "^1.75.0" },
+  "categories": ["Programming Languages"],
+  "icon": "simsek.png",
+  "main": "./uzanti.js",
+  "activationEvents": ["onLanguage:simsek"],
+  "capabilities": { "untrustedWorkspaces": { "supported": "limited", "description": "Güvenilmeyen klasörlerde kod çalıştırılmaz." } },
+  "contributes": {
+    "languages": [{ "id": "simsek", "aliases": ["Şimşek", "simsek"], "extensions": [".simsek"], "configuration": "./dil.json", "icon": { "light": "./simsek.png", "dark": "./simsek.png" } }],
+    "grammars": [{ "language": "simsek", "scopeName": "source.simsek", "path": "./renkler.json" }],
+    "snippets": [{ "language": "simsek", "path": "./kaliplar.json" }],
+    "commands": [{ "command": "simsek.calistir", "title": "Şimşek: Çalıştır", "icon": "$(play)" }],
+    "keybindings": [{ "command": "simsek.calistir", "key": "f5", "when": "editorLangId == simsek && !inDebugMode" }],
+    "menus": { "editor/title/run": [{ "command": "simsek.calistir", "when": "resourceLangId == simsek", "group": "navigation" }] }
+  }
+}

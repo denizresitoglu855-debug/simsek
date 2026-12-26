@@ -1,0 +1,20 @@
+// Şimşek'e hoş geldin! VS Code'da F5 ile çalıştır.
+// Başka yerde: dosyaya sağ tıkla, "Şimşek ile çalıştır" seç.
+
+işlev topla(a: int, b: int) -> int {
+  a + b
+}
+
+sabit ad = "dünya"
+yaz("Merhaba {ad}!", "2 + 3 =", topla(2, 3))
+
+her i içinde 1..=3 {
+  yaz(i, "karesi:", i * i)
+}
+
+// Bir milyar turluk döngü: derleyici bunu matrise çevirip anında bitirir.
+değişken toplam = 0
+hızlı her i içinde 0..1_000_000_000 {
+  toplam += i
+}
+yaz("0'dan milyara toplam:", toplam)

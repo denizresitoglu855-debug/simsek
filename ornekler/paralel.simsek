@@ -1,0 +1,16 @@
+// Mandelbrot: tek çekirdek ve tüm çekirdekler
+işlev nokta(cr: float, ci: float) -> int {
+  değişken x = 0.0; değişken y = 0.0; değişken n = 0
+  iken n < 200 && x * x + y * y <= 4.0 { sabit t = x * x - y * y + cr; y = 2.0 * x * y + ci; x = t; n += 1 }
+  n
+}
+işlev satır(i: int, n: int) -> int { değişken t = 0; her j içinde 0..n { t += nokta(float(j) * 3.0 / float(n) - 2.0, float(i) * 2.0 / float(n) - 1.0) }; t }
+sabit N = 1500
+değişken a = 0; değişken b = 0
+sabit t0 = saat()
+her i içinde 0..N { a += satır(i, N) }
+sabit t1 = saat()
+paralel her i içinde 0..N { b += satır(i, N) }
+sabit t2 = saat()
+iddia(a == b)
+yaz(a, "tek:", t1 - t0, "paralel:", t2 - t1, "kat:", (t1 - t0) / (t2 - t1))

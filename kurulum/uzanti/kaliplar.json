@@ -1,0 +1,9 @@
+{
+  "yaz": { "prefix": "yaz", "body": "yaz(\"$1\")$0", "description": "Ekrana yaz" },
+  "işlev": { "prefix": ["işlev", "islev"], "body": ["işlev ${1:ad}(${2:x: int}) -> ${3:int} {", "\t$0", "}"], "description": "İşlev tanımla" },
+  "eğer": { "prefix": ["eğer", "eger"], "body": ["eğer ${1:koşul} {", "\t$2", "} yoksa {", "\t$0", "}"], "description": "Koşul" },
+  "her": { "prefix": "her", "body": ["her ${1:i} içinde ${2:0..10} {", "\t$0", "}"], "description": "Döngü" },
+  "iken": { "prefix": "iken", "body": ["iken ${1:koşul} {", "\t$0", "}"], "description": "Koşullu döngü" },
+  "yapı": { "prefix": ["yapı", "yapi"], "body": "yapı ${1:Ad} { ${2:alan: int} }$0", "description": "Yapı tanımla" },
+  "bölge": { "prefix": ["bölge", "bolge"], "body": ["bölge {", "\t$0", "}"], "description": "Bitince belleği boşaltan bölge" }
+}
