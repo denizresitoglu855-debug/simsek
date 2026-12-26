@@ -1,72 +1,96 @@
 {
  "fib": {
-  "simsek": 0.0012,
-  "simsek_mat_yok": 11.11,
-  "js": 23.28,
-  "cs": 10.68,
-  "py": 452.5
+  "simsek": 0.0013,
+  "simsek_mat_yok": 11.97,
+  "js": 25.64,
+  "c": 6.655,
+  "c_gevsek": 6.557,
+  "rust": 5.155,
+  "cs": 10.79
  },
  "euler": {
   "simsek": 0.0003,
-  "simsek_mat_yok": 11.79,
-  "js": 27.69,
-  "cs": 11.88,
-  "py": 733.3
+  "simsek_mat_yok": 12.68,
+  "js": 28.68,
+  "c": 24.05,
+  "c_gevsek": 22.4,
+  "rust": 3.387,
+  "cs": 12.41
  },
  "elek": {
-  "simsek": 17.36,
-  "simsek_mat_yok": 17.08,
-  "js": 22.19,
-  "cs": 15.7,
-  "py": 690.9
+  "simsek": 18.63,
+  "simsek_mat_yok": 19.41,
+  "js": 26.14,
+  "c": 15.66,
+  "c_gevsek": 15.32,
+  "rust": 16.8,
+  "cs": 17.87
  },
  "nbody": {
-  "simsek": 18.02,
-  "simsek_mat_yok": 17.57,
-  "js": 20.18,
-  "cs": 15.05,
-  "py": 1673
+  "simsek": 18.62,
+  "simsek_mat_yok": 18.29,
+  "js": 21.25,
+  "c": 9.529,
+  "c_gevsek": 10.26,
+  "rust": 13.87,
+  "cs": 16.22
  },
  "matris": {
-  "simsek": 2.707,
-  "simsek_mat_yok": 2.635,
-  "js": 13.89,
-  "cs": 8.141,
-  "py": 834.6
+  "simsek": 2.961,
+  "simsek_mat_yok": 2.791,
+  "js": 16.31,
+  "c": 1.292,
+  "c_gevsek": 1.275,
+  "rust": 1.292,
+  "cs": 9.422
  },
  "mandel": {
-  "simsek": 27.58,
-  "simsek_mat_yok": 26.6,
-  "js": 27.02,
-  "cs": 28.22,
-  "py": 1378
+  "simsek": 28.23,
+  "simsek_mat_yok": 27.64,
+  "js": 27.96,
+  "c": 22.18,
+  "c_gevsek": 25.97,
+  "rust": 27.03,
+  "cs": 29.96
  },
  "sözlük": {
-  "simsek": 32.91,
-  "simsek_mat_yok": 30.77,
-  "js": 71.01,
-  "cs": 25.71,
-  "py": 229.6
+  "simsek": 41.44,
+  "simsek_mat_yok": 41.12,
+  "js": 96.35,
+  "c": 31.8,
+  "c_gevsek": 32.56,
+  "rust": 63.88,
+  "cs": 30.97
  },
  "iççarpım": {
-  "simsek": 14.26,
-  "simsek_mat_yok": 13.57,
-  "js": 24.53,
-  "cs": 24.69,
-  "py": 989.6
+  "simsek": 20.57,
+  "simsek_mat_yok": 20.63,
+  "js": 29.36,
+  "c": 28.1,
+  "c_gevsek": 20.45,
+  "rust": 28.94,
+  "cs": 28.51
  },
  "sıralama": {
-  "simsek": 30.84,
-  "simsek_mat_yok": 30.31,
-  "js": 55.1,
-  "cs": 31.7,
-  "py": 254.7
+  "simsek": 34.4,
+  "simsek_mat_yok": 34.61,
+  "js": 57.53,
+  "c": 63.51,
+  "c_gevsek": 64.26,
+  "rust": 9.364,
+  "cs": 32.97
  },
  "ağaçlar": {
-  "simsek": 6.26,
-  "simsek_mat_yok": 6.251,
-  "js": 15.47,
-  "cs": 43.73,
-  "py": 326.9
+  "simsek": 6.856,
+  "simsek_mat_yok": 6.932,
+  "js": 18.84,
+  "c": 91.69,
+  "c_gevsek": 95.23,
+  "rust": 101.8,
+  "cs": 49.15
+ },
+ "ağaçlar_toplu": {
+  "simsek": 6.856,
+  "c": 5.371
  }
 }
